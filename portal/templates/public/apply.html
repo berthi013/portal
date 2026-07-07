@@ -1,0 +1,53 @@
+{% extends 'base.html' %}
+{% block title %}Form Pengajuan Layanan{% endblock %}
+{% block content %}
+<section class="page-hero compact">
+  <div class="container narrow">
+    <span class="eyebrow">Daftar / Pesan Sekarang</span>
+    <h1>Form Pengajuan Pemesanan</h1>
+    <p>Data ini akan masuk ke sistem frontliner untuk diverifikasi. Akun tenant baru dibuat setelah pengajuan disetujui.</p>
+  </div>
+</section>
+<section class="section form-section">
+  <div class="container form-layout">
+    <form class="panel form-panel" method="post" enctype="multipart/form-data">
+      <input type="hidden" name="_csrf_token" value="{{ csrf_token() }}">
+      <div class="form-grid two">
+        <label>Nama lengkap <span>*</span><input type="text" name="full_name" value="{{ form.get('full_name','') }}" required maxlength="120"></label>
+        <label>Nama perusahaan<input type="text" name="company_name" value="{{ form.get('company_name','') }}" maxlength="160"></label>
+        <label>Nomor WhatsApp <span>*</span><input type="tel" name="whatsapp" value="{{ form.get('whatsapp','') }}" placeholder="08xxxxxxxxxx" required maxlength="30"></label>
+        <label>Email<input type="email" name="email" value="{{ form.get('email','') }}" maxlength="160"></label>
+        <label>Jenis customer <span>*</span>
+          <select name="customer_type" required>
+            <option value="">Pilih jenis customer</option>
+            {% for item in ['Pribadi','Perusahaan','UMKM','Tenant Lama'] %}<option value="{{ item }}" {% if form.get('customer_type') == item %}selected{% endif %}>{{ item }}</option>{% endfor %}
+          </select>
+        </label>
+        <label>Pilih layanan <span>*</span>
+          <select name="service_type" required>
+            <option value="">Pilih layanan</option>
+            {% for item in ['Penitipan Barang','Penitipan Mobil','Penitipan Motor','Sewa Gudang Private','Sewa Gudang Open Space','Bongkar Muat','Packing / Pindahan','Antar Jemput Barang'] %}<option value="{{ item }}" {% if form.get('service_type') == item or request.args.get('service') == item %}selected{% endif %}>{{ item }}</option>{% endfor %}
+          </select>
+        </label>
+        <label class="span-two">Jenis barang / kendaraan <span>*</span><input type="text" name="item_type" value="{{ form.get('item_type','') }}" placeholder="Contoh: sparepart, mobil Alphard, motor Beat, material proyek" required maxlength="160"></label>
+        <label>Estimasi jumlah barang<input type="text" name="quantity_estimate" value="{{ form.get('quantity_estimate','') }}" placeholder="Contoh: 25 karton / 1 unit"></label>
+        <label>Estimasi ukuran / luas gudang<input type="text" name="size_estimate" value="{{ form.get('size_estimate','') }}" placeholder="Contoh: 3 x 4 m / 15 m²"></label>
+        <label>Tanggal rencana masuk<input type="date" name="planned_date" value="{{ form.get('planned_date','') }}"></label>
+        <label>Upload foto / dokumen<input type="file" name="photo" accept=".png,.jpg,.jpeg,.webp,.pdf"><small>Maksimal 5 MB. Format PNG/JPG/WEBP/PDF.</small></label>
+        <label class="span-two">Catatan tambahan<textarea name="notes" rows="5" placeholder="Jelaskan kebutuhan akses, armada, forklift, jadwal, atau informasi lain.">{{ form.get('notes','') }}</textarea></label>
+      </div>
+      <label class="checkbox-row"><input type="checkbox" required> Saya memastikan data yang diisi benar dan bersedia dihubungi frontliner melalui WhatsApp.</label>
+      <button class="button button-primary button-block" type="submit">Kirim Pengajuan</button>
+    </form>
+    <aside class="panel side-info">
+      <h3>Setelah form dikirim</h3>
+      <ol class="number-list">
+        <li><span>1</span><div><strong>Menunggu verifikasi</strong><p>Data masuk ke dashboard frontliner.</p></div></li>
+        <li><span>2</span><div><strong>Dihubungi melalui WhatsApp</strong><p>Tim mengecek kebutuhan, jadwal, dan kapasitas gudang.</p></div></li>
+        <li><span>3</span><div><strong>Akun tenant dibuat</strong><p>Hanya jika pengajuan disetujui.</p></div></li>
+      </ol>
+      <div class="notice"><strong>Keamanan:</strong> Nomor WhatsApp bukan pengganti ID Tenant. Data operasional tetap dihubungkan menggunakan tenant_id internal.</div>
+    </aside>
+  </div>
+</section>
+{% endblock %}

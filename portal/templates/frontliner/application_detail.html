@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+{% block title %}Detail Pengajuan {{ submission.request_code }}{% endblock %}
+{% block content %}
+<section class="page-hero compact"><div class="container"><span class="eyebrow">{{ submission.request_code }}</span><h1>{{ submission.full_name }}</h1><p>{{ submission.service_type }} · {{ submission.item_type }}</p></div></section>
+<section class="section"><div class="container detail-layout">
+  <section class="panel">
+    <div class="panel-heading"><div><span class="eyebrow">Data Customer</span><h2>Informasi pengajuan</h2></div><span class="status-badge status-{{ submission.status }}">{{ submission.status|status_label }}</span></div>
+    <dl class="detail-list">
+      <div><dt>Nama / perusahaan</dt><dd>{{ submission.full_name }}{% if submission.company_name %}<br>{{ submission.company_name }}{% endif %}</dd></div>
+      <div><dt>WhatsApp</dt><dd>{{ submission.whatsapp }}</dd></div>
+      <div><dt>Email</dt><dd>{{ submission.email or '-' }}</dd></div>
+      <div><dt>Jenis customer</dt><dd>{{ submission.customer_type }}</dd></div>
+      <div><dt>Layanan</dt><dd>{{ submission.service_type }}</dd></div>
+      <div><dt>Barang / kendaraan</dt><dd>{{ submission.item_type }}</dd></div>
+      <div><dt>Estimasi jumlah</dt><dd>{{ submission.quantity_estimate or '-' }}</dd></div>
+      <div><dt>Estimasi ukuran</dt><dd>{{ submission.size_estimate or '-' }}</dd></div>
+      <div><dt>Rencana masuk</dt><dd>{{ submission.planned_date.strftime('%d %b %Y') if submission.planned_date else '-' }}</dd></div>
+      <div><dt>Catatan customer</dt><dd>{{ submission.notes or '-' }}</dd></div>
+      <div><dt>Akun tenant</dt><dd>{% if submission.tenant %}<a href="{{ url_for('frontliner.tenant_detail', tenant_id=submission.tenant.id) }}">{{ submission.tenant.tenant_code }} · {{ submission.tenant.name }}</a>{% else %}Belum dibuat{% endif %}</dd></div>
+    </dl>
+  </section>
+  <aside class="panel form-panel">
+    <span class="eyebrow">Tindakan Frontliner</span><h2>Verifikasi & status</h2>
+    {% if generated_credentials %}
+      <div class="credentials-box"><strong>Akun tenant berhasil dibuat</strong><p>Salin dan kirimkan data berikut melalui kanal resmi:</p><dl><div><dt>ID Tenant</dt><dd>{{ generated_credentials.tenant_code }}</dd></div><div><dt>Username</dt><dd>{{ generated_credentials.username }}</dd></div><div><dt>Password awal</dt><dd>{{ generated_credentials.password }}</dd></div></dl><small>Password hanya ditampilkan pada respons ini. Tenant diwajibkan mengganti password saat login pertama.</small></div>
+    {% endif %}
+    <form method="post">
+      <input type="hidden" name="_csrf_token" value="{{ csrf_token() }}">
+      <label>Status<select name="status" id="status-select" required>{% for value,label in [('pending','Menunggu Verifikasi'),('processed','Diproses'),('approved','Disetujui'),('rejected','Ditolak'),('revision','Perlu Revisi')] %}<option value="{{ value }}" {% if submission.status == value %}selected{% endif %}>{{ label }}</option>{% endfor %}</select></label>
+      <label>Catatan frontliner<textarea name="frontliner_note" rows="4" placeholder="Hasil verifikasi, kebutuhan revisi, atau alasan keputusan">{{ submission.frontliner_note or '' }}</textarea></label>
+      {% if not submission.tenant_id %}
+      <div class="approval-fields" data-approval-fields>
+        <h3>Data akun tenant saat disetujui</h3>
+        <label>Nama tenant<input type="text" name="tenant_name" value="{{ submission.company_name or submission.full_name }}"></label>
+        <label>ID Tenant<input type="text" name="tenant_code" placeholder="Kosongkan agar dibuat otomatis"></label>
+        <label>Username<input type="text" name="username" value="{{ submission.whatsapp }}"></label>
+        <label>Password awal<input type="text" name="initial_password" minlength="8" placeholder="Minimal 8 karakter"></label>
+        <div class="notice warning">Saat status pertama kali diubah menjadi Disetujui, sistem membuat Tenant dan User serta menghubungkannya memakai tenant_id.</div>
+      </div>
+      {% endif %}
+      <button class="button button-primary button-block" type="submit">Simpan Perubahan</button>
+    </form>
+  </aside>
+</div></section>
+{% endblock %}

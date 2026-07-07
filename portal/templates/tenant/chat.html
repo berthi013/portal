@@ -1,0 +1,10 @@
+{% extends 'base.html' %}
+{% block title %}Chat Frontliner{% endblock %}
+{% block content %}
+<section class="page-hero compact"><div class="container"><span class="eyebrow">Komunikasi</span><h1>Chat dengan frontliner</h1><p>Riwayat pesan tersimpan berdasarkan ID Tenant.</p></div></section>
+<section class="section"><div class="container narrow"><div class="chat-panel panel">
+  <div class="chat-header"><div class="avatar">F</div><div><strong>Frontliner Gudang KM 11</strong><small>Balasan mengikuti jam operasional</small></div></div>
+  <div class="chat-body" data-chat-body>{% for row in rows %}<div class="message {{ 'mine' if row.sender_user_id == current_user.id else 'theirs' }}"><div>{{ row.body }}</div><small>{{ row.sender.full_name }} · {{ row.created_at|local_dt }}</small></div>{% else %}<div class="empty-state">Belum ada percakapan. Kirim pesan pertama Anda.</div>{% endfor %}</div>
+  <form class="chat-form" method="post"><input type="hidden" name="_csrf_token" value="{{ csrf_token() }}"><textarea name="body" rows="2" maxlength="2000" placeholder="Tulis pesan kepada frontliner..." required></textarea><button class="button button-primary" type="submit">Kirim</button></form>
+</div></div></section>
+{% endblock %}

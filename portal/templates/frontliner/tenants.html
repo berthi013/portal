@@ -1,0 +1,9 @@
+{% extends 'base.html' %}
+{% block title %}Data Tenant{% endblock %}
+{% block content %}
+<section class="page-hero compact"><div class="container"><span class="eyebrow">Frontliner</span><h1>Tenant terdaftar</h1><p>Buka tenant untuk menambah barang masuk/keluar, invoice, dan pesan.</p></div></section>
+<section class="section"><div class="container">
+  <form class="toolbar search-toolbar" method="get"><input type="search" name="q" value="{{ keyword }}" placeholder="Cari ID Tenant, nama, perusahaan, atau WhatsApp"><button class="button button-primary button-small">Cari</button></form>
+  <div class="tenant-card-grid">{% for row in rows %}<article class="tenant-card"><div class="tenant-card-top"><div class="avatar">{{ (row.company_name or row.name)[0] }}</div><span class="status-dot {{ 'active' if row.is_active else '' }}"></span></div><span class="eyebrow">{{ row.tenant_code }}</span><h3>{{ row.company_name or row.name }}</h3><p>{{ row.name }}<br>{{ row.phone }}</p><div class="tenant-meta"><span>{{ row.transactions|length }} aktivitas</span><span>{{ row.invoices|length }} invoice</span></div><a class="button button-outline button-block" href="{{ url_for('frontliner.tenant_detail', tenant_id=row.id) }}">Buka Tenant</a></article>{% else %}<div class="empty-state panel">Belum ada tenant.</div>{% endfor %}</div>
+</div></section>
+{% endblock %}

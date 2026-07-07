@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+{% block title %}Dashboard Frontliner{% endblock %}
+{% block content %}
+<section class="dashboard-hero frontliner"><div class="container"><div><span class="eyebrow light">Sistem Frontliner</span><h1>Dashboard operasional customer & tenant</h1><p>Verifikasi pengajuan, buat akun tenant, catat aktivitas barang, kelola loading, invoice, dan chat.</p></div><a class="button button-light" href="{{ url_for('frontliner.applications') }}">Buka Pengajuan</a></div></section>
+<section class="section dashboard-section"><div class="container">
+  <div class="metric-grid">
+    <article class="metric-card"><span class="metric-icon">◷</span><small>Menunggu verifikasi</small><strong>{{ counts.pending }}</strong><p>Pengajuan customer baru</p></article>
+    <article class="metric-card"><span class="metric-icon">↻</span><small>Sedang diproses</small><strong>{{ counts.processed }}</strong><p>Pengajuan dalam tindak lanjut</p></article>
+    <article class="metric-card"><span class="metric-icon">✓</span><small>Disetujui</small><strong>{{ counts.approved }}</strong><p>Pengajuan berstatus disetujui</p></article>
+    <article class="metric-card"><span class="metric-icon">♙</span><small>Tenant aktif</small><strong>{{ counts.tenants }}</strong><p>Akun tenant terhubung</p></article>
+  </div>
+  <div class="dashboard-grid">
+    <section class="panel"><div class="panel-heading"><div><span class="eyebrow">Pengajuan Terbaru</span><h2>Customer baru</h2></div><a href="{{ url_for('frontliner.applications') }}">Lihat semua</a></div>
+      <div class="table-wrap"><table><thead><tr><th>Kode</th><th>Customer</th><th>Layanan</th><th>Status</th><th></th></tr></thead><tbody>
+      {% for row in recent_requests %}<tr><td>{{ row.request_code }}</td><td><strong>{{ row.full_name }}</strong><small class="table-sub">{{ row.company_name or row.whatsapp }}</small></td><td>{{ row.service_type }}</td><td><span class="status-badge status-{{ row.status }}">{{ row.status|status_label }}</span></td><td><a href="{{ url_for('frontliner.application_detail', request_id=row.id) }}">Proses →</a></td></tr>{% else %}<tr><td colspan="5" class="empty-cell">Belum ada pengajuan.</td></tr>{% endfor %}
+      </tbody></table></div>
+    </section>
+    <aside class="panel"><div class="panel-heading"><div><span class="eyebrow">Jadwal Operasional</span><h2>Loading terdekat</h2></div></div>
+      <div class="request-list">{% for row in loading_queue %}<article class="request-item"><div><strong>{{ row.tenant.tenant_code }} · {{ 'Loading' if row.request_type == 'loading' else 'Unloading' }}</strong><p>{{ row.item_description }}</p><small>{{ row.planned_at|local_dt }}</small></div><span class="status-badge status-{{ row.status }}">{{ row.status|status_label }}</span></article>{% else %}<div class="empty-state">Tidak ada jadwal aktif.</div>{% endfor %}</div>
+    </aside>
+  </div>
+</div></section>
+{% endblock %}

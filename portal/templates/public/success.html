@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% block title %}Pengajuan Berhasil{% endblock %}
+{% block content %}
+<section class="section success-page">
+  <div class="container narrow">
+    <div class="success-card">
+      <div class="success-check">✓</div>
+      <span class="eyebrow">Pengajuan Berhasil Dikirim</span>
+      <h1>Terima kasih, {{ submission.full_name }}.</h1>
+      <p>Pengajuan Anda sudah kami terima. Tim frontliner akan melakukan verifikasi dan menghubungi Anda melalui WhatsApp.</p>
+      <div class="request-code"><small>Kode pengajuan</small><strong>{{ submission.request_code }}</strong></div>
+      <span class="status-badge status-{{ submission.status }}">{{ submission.status|status_label }}</span>
+      <p class="muted">Simpan kode di atas untuk mengecek status pengajuan.</p>
+      <div class="button-row center">
+        <a class="button button-primary" href="{{ url_for('public.check_request') }}">Cek Status</a>
+        <a class="button button-outline" href="{{ url_for('public.home') }}">Kembali ke Beranda</a>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

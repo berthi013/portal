@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% block title %}Dashboard Tenant{% endblock %}
+{% block content %}
+<section class="dashboard-hero"><div class="container"><div><span class="eyebrow light">Dashboard Tenant</span><h1>Selamat datang, {{ current_user.full_name }}</h1><p>ID Tenant: <strong>{{ current_user.tenant.tenant_code }}</strong> · Data di halaman ini hanya milik tenant Anda.</p></div><a class="button button-light" href="{{ url_for('tenant.loading_requests') }}">+ Ajukan Loading / Unloading</a></div></section>
+<section class="section dashboard-section"><div class="container">
+  <div class="metric-grid">
+    <article class="metric-card"><span class="metric-icon">↓</span><small>Total barang masuk</small><strong>{{ inbound_total }}</strong><p>Akumulasi seluruh aktivitas inbound</p></article>
+    <article class="metric-card"><span class="metric-icon">↑</span><small>Total barang keluar</small><strong>{{ outbound_total }}</strong><p>Akumulasi seluruh aktivitas outbound</p></article>
+    <article class="metric-card"><span class="metric-icon">□</span><small>Estimasi masih tersimpan</small><strong>{{ stored_total }}</strong><p>Barang masuk dikurangi barang keluar</p></article>
+    <article class="metric-card"><span class="metric-icon">◷</span><small>Pengajuan menunggu</small><strong>{{ pending_loading }}</strong><p>Loading/unloading belum diproses</p></article>
+  </div>
+  <div class="dashboard-grid">
+    <section class="panel">
+      <div class="panel-heading"><div><span class="eyebrow">Aktivitas Terbaru</span><h2>Riwayat barang</h2></div><a href="{{ url_for('tenant.transactions') }}">Lihat semua</a></div>
+      <div class="table-wrap"><table><thead><tr><th>Waktu</th><th>Jenis</th><th>Barang</th><th>Jumlah</th><th>Referensi</th></tr></thead><tbody>
+      {% for row in recent_transactions %}<tr><td>{{ row.occurred_at|local_dt }}</td><td><span class="type-badge type-{{ row.transaction_type }}">{{ 'Masuk' if row.transaction_type == 'inbound' else 'Keluar' }}</span></td><td>{{ row.item_name }}</td><td>{{ row.quantity }} {{ row.unit }}</td><td>{{ row.reference_no or '-' }}</td></tr>{% else %}<tr><td colspan="5" class="empty-cell">Belum ada aktivitas barang.</td></tr>{% endfor %}
+      </tbody></table></div>
+    </section>
+    <aside class="panel summary-panel"><span class="eyebrow">Ringkasan Tagihan</span><h2>{{ unpaid_total|rupiah }}</h2><p>{{ unpaid_count }} invoice belum dibayar atau jatuh tempo.</p><a class="button button-outline button-block" href="{{ url_for('tenant.invoices') }}">Lihat Tagihan</a><hr><h3>Butuh bantuan?</h3><p>Kirim pesan langsung kepada frontliner melalui chat portal.</p><a class="button button-light button-block" href="{{ url_for('tenant.chat') }}">Buka Chat</a></aside>
+  </div>
+</div></section>
+{% endblock %}

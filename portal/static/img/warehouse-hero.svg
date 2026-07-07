@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 620" role="img" aria-labelledby="title desc">
+<title id="title">Ilustrasi isometrik gudang</title><desc id="desc">Gudang dengan rak penyimpanan, kotak, mobil, motor, dan area operasional.</desc>
+<defs>
+  <linearGradient id="floor" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#eef5f3"/><stop offset="1" stop-color="#cadbd7"/></linearGradient>
+  <linearGradient id="wall" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f8fbfa"/><stop offset="1" stop-color="#d8e5e2"/></linearGradient>
+  <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="18" stdDeviation="18" flood-color="#183d35" flood-opacity=".18"/></filter>
+</defs>
+<g filter="url(#shadow)">
+  <path d="M110 160 430 38 798 210 470 356Z" fill="url(#wall)" stroke="#94aaa5" stroke-width="5"/>
+  <path d="M110 160v280l360 142V356Z" fill="#d7e4e1" stroke="#94aaa5" stroke-width="5"/>
+  <path d="M470 356v226l328-155V210Z" fill="#eef4f2" stroke="#94aaa5" stroke-width="5"/>
+  <path d="M150 190 430 84l322 148-287 128Z" fill="url(#floor)"/>
+  <path d="M465 360 752 232v162L465 526Z" fill="#f6f9f8" opacity=".85"/>
+  <path d="M150 190v216l315 120V360Z" fill="#e8efed" opacity=".65"/>
+</g>
+<!-- racks -->
+<g stroke="#294a44" stroke-width="7" stroke-linecap="round">
+  <path d="M220 202v170m105-210v174M220 245l105-42m-105 82 105-42m-105 84 105-42"/>
+  <path d="M360 150v174m100-212v169M360 195l100-41m-100 82 100-41m-100 82 100-41"/>
+</g>
+<!-- boxes -->
+<g stroke="#9f713f" stroke-width="3">
+  <g fill="#d9a968"><path d="m232 225 31-12 26 11-31 13Z"/><path d="m232 225 26 12v28l-26-11Z"/><path d="m258 237 31-13v28l-31 13Z"/></g>
+  <g fill="#e0b578"><path d="m272 208 28-11 24 10-28 12Z"/><path d="m272 208 24 11v24l-24-10Z"/><path d="m296 219 28-12v24l-28 12Z"/></g>
+  <g fill="#d8a15c"><path d="m372 173 31-12 26 11-31 13Z"/><path d="m372 173 26 12v28l-26-11Z"/><path d="m398 185 31-13v28l-31 13Z"/></g>
+  <g fill="#e2b77a"><path d="m410 155 29-11 24 10-29 12Z"/><path d="m410 155 24 11v25l-24-10Z"/><path d="m434 166 29-12v25l-29 12Z"/></g>
+</g>
+<!-- lane markings -->
+<g fill="none" stroke="#e4b739" stroke-width="6" stroke-linejoin="round"><path d="m500 406 137-63 89 42-139 66Z"/><path d="m540 488 137-65"/></g>
+<!-- cars -->
+<g transform="translate(0 0)">
+  <g><path d="m557 371 58-27 67 31-60 29Z" fill="#c94f45" stroke="#7f2d28" stroke-width="4"/><path d="m577 350 26-23 44 20 18 29Z" fill="#dbe8ef" stroke="#7f2d28" stroke-width="4"/><ellipse cx="577" cy="389" rx="12" ry="8" fill="#263c39"/><ellipse cx="650" cy="404" rx="12" ry="8" fill="#263c39"/></g>
+  <g><path d="m610 445 59-27 67 31-60 29Z" fill="#f7f9fa" stroke="#6e7e7a" stroke-width="4"/><path d="m631 424 26-23 44 20 18 29Z" fill="#c7dae3" stroke="#6e7e7a" stroke-width="4"/><ellipse cx="630" cy="463" rx="12" ry="8" fill="#263c39"/><ellipse cx="704" cy="478" rx="12" ry="8" fill="#263c39"/></g>
+</g>
+<!-- motor -->
+<g stroke="#25443e" stroke-width="6" fill="none" stroke-linecap="round"><ellipse cx="522" cy="474" rx="18" ry="12"/><ellipse cx="573" cy="494" rx="18" ry="12"/><path d="m522 474 24-30 18 35-42-5 24 5 27 15m-27-50 15-4m2 0 12-8"/></g>
+<!-- workers -->
+<g><circle cx="505" cy="330" r="12" fill="#d7a273"/><path d="m493 343 27 2 8 55-34-1Z" fill="#266d61"/><path d="m500 399-8 35m27-35 8 35" stroke="#263d39" stroke-width="7" stroke-linecap="round"/>
+<circle cx="726" cy="299" r="12" fill="#d7a273"/><path d="m714 312 27 2 8 55-34-1Z" fill="#344e72"/><path d="m721 368-8 35m27-35 8 35" stroke="#263d39" stroke-width="7" stroke-linecap="round"/></g>
+<!-- charging posts -->
+<g><rect x="682" y="293" width="25" height="64" rx="6" fill="#2a7b6e"/><rect x="735" y="315" width="25" height="64" rx="6" fill="#2a7b6e"/><path d="M694 306v15m53 22v15" stroke="#dff4ee" stroke-width="5"/></g>
+</svg>

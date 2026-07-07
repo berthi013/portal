@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% block title %}Cek Status Pengajuan{% endblock %}
+{% block content %}
+<section class="page-hero compact"><div class="container narrow"><span class="eyebrow">Status Pengajuan</span><h1>Cek proses verifikasi</h1><p>Gunakan kode pengajuan dan nomor WhatsApp yang sama saat mendaftar.</p></div></section>
+<section class="section"><div class="container narrow">
+  <form class="panel compact-form" method="post">
+    <input type="hidden" name="_csrf_token" value="{{ csrf_token() }}">
+    <label>Kode pengajuan<input type="text" name="request_code" placeholder="REQ-20260619-XXXXXX" required></label>
+    <label>Nomor WhatsApp<input type="tel" name="whatsapp" placeholder="08xxxxxxxxxx" required></label>
+    <button class="button button-primary" type="submit">Cek Status</button>
+  </form>
+  {% if submission %}
+  <article class="panel status-result">
+    <div><span class="eyebrow">{{ submission.request_code }}</span><h2>{{ submission.service_type }}</h2><p>{{ submission.item_type }}</p></div>
+    <span class="status-badge status-{{ submission.status }}">{{ submission.status|status_label }}</span>
+    <dl class="detail-list"><div><dt>Nama</dt><dd>{{ submission.full_name }}</dd></div><div><dt>Tanggal pengajuan</dt><dd>{{ submission.created_at|local_dt }}</dd></div><div><dt>Catatan frontliner</dt><dd>{{ submission.frontliner_note or 'Belum ada catatan.' }}</dd></div></dl>
+    {% if submission.status == 'approved' %}<div class="notice success"><strong>Disetujui.</strong> Frontliner akan memberikan username, password awal, dan ID Tenant kepada Anda.</div>{% endif %}
+  </article>
+  {% endif %}
+</div></section>
+{% endblock %}

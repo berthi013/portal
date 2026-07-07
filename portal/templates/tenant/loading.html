@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% block title %}Pengajuan Loading / Unloading{% endblock %}
+{% block content %}
+<section class="page-hero compact"><div class="container"><span class="eyebrow">Operasional Gudang</span><h1>Pengajuan loading / unloading</h1><p>Ajukan jadwal dan pantau status persetujuannya.</p></div></section>
+<section class="section"><div class="container form-layout">
+  <form class="panel form-panel" method="post">
+    <input type="hidden" name="_csrf_token" value="{{ csrf_token() }}">
+    <h2>Pengajuan baru</h2>
+    <label>Jenis kegiatan<select name="request_type" required><option value="">Pilih kegiatan</option><option value="loading">Loading / Barang Keluar</option><option value="unloading">Unloading / Barang Masuk</option></select></label>
+    <label>Tanggal & jam rencana<input type="datetime-local" name="planned_at" required></label>
+    <label>Informasi kendaraan<input type="text" name="vehicle_info" placeholder="Contoh: truk engkel AB 1234 XX"></label>
+    <label>Deskripsi barang<input type="text" name="item_description" required placeholder="Contoh: 50 karton sparepart"></label>
+    <label>Catatan<textarea name="notes" rows="4" placeholder="Kebutuhan forklift, tenaga bongkar, akses, dan lainnya"></textarea></label>
+    <button class="button button-primary button-block" type="submit">Kirim Pengajuan</button>
+  </form>
+  <div class="panel"><div class="panel-heading"><div><span class="eyebrow">Riwayat</span><h2>Status pengajuan</h2></div></div>
+    <div class="request-list">{% for row in rows %}<article class="request-item"><div><strong>{{ 'Loading' if row.request_type == 'loading' else 'Unloading' }} · {{ row.planned_at|local_dt }}</strong><p>{{ row.item_description }}{% if row.vehicle_info %} · {{ row.vehicle_info }}{% endif %}</p><small>Diajukan {{ row.created_at|local_dt }}</small></div><span class="status-badge status-{{ row.status }}">{{ row.status|status_label }}</span></article>{% else %}<div class="empty-state">Belum ada pengajuan loading/unloading.</div>{% endfor %}</div>
+  </div>
+</div></section>
+{% endblock %}

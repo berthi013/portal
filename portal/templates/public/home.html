@@ -1,0 +1,265 @@
+{% extends 'base.html' %}
+
+{% block title %}Jasa Titip Barang, Mobil, Motor & Sewa Gudang Jogja{% endblock %}
+{% block body_class %}cinematic-home{% endblock %}
+
+{% block content %}
+  <div class="cinematic-content">
+    <section class="hero cinematic-section cinematic-hero">
+      <div class="container hero-grid">
+        <div class="hero-copy cinematic-panel hero-copy-panel" data-reveal data-parallax="8">
+          <span class="eyebrow">Jasa Titip Barang, Mobil, Motor Jogja</span>
+          <h1>Solusi terbaik penitipan barang, mobil, motor, dan sewa gudang.</h1>
+          <p>
+            Gudang aman, aktivitas tercatat, akses mudah, serta dashboard tenant
+            untuk memantau barang masuk, barang keluar, pengajuan loading, dan tagihan.
+          </p>
+
+          <div class="hero-actions">
+            <a class="button button-primary" href="{{ url_for('public.apply_request') }}">
+              Daftar / Pesan Sekarang
+            </a>
+            <a class="button button-outline" href="{{ url_for('auth.login') }}">
+              Masuk Tenant
+            </a>
+          </div>
+
+          <div class="trust-row">
+            <span>✓ CCTV 24 Jam</span>
+            <span>✓ Satpam 3 Shift</span>
+            <span>✓ Pencatatan dengan staff khusus</span>
+            <span>✓ Dashboard Tenant</span>
+            <span>✓ Sistem Label / Name Tag</span>
+            <span>✓ Akses Dekat Tol</span>
+            <span>✓ Area Loading & Unloading Luas 1000 m²</span>
+            <span>✓ Sistem Keluar dan Masuk Barang sesuai dengan Surat Order</span>
+          </div>
+        </div>
+
+
+        <div class="hero-visual hero-video-wrapper" aria-hidden="true">
+          <video
+            class="hero-dashboard-video"
+            autoplay
+            muted
+            loop
+            playsinline
+            preload="auto"
+            disablepictureinpicture
+            tabindex="-1"
+          >
+            <source
+              src="{{ url_for('static', filename='video/warehouse-background.mp4') }}"
+              type="video/mp4"
+            >
+          </video>
+
+          <div class="hero-video-overlay"></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="cinematic-page" data-cinematic-page>
+  <!-- Background video utama yang menyambung dari atas sampai bawah halaman -->
+  <div class="cinematic-background" aria-hidden="true">
+    <video
+      class="cinematic-background-video"
+      data-cinematic-video
+      autoplay
+      muted
+      loop
+      playsinline
+      preload="metadata"
+      poster="{{ url_for('static', filename='img/warehouse-background-poster.jpg') }}"
+    >
+      <source
+        src="{{ url_for('static', filename='video/video.mp4') }}"
+        type="video/mp4"
+      >
+    </video>
+
+  <!-- Tombol kontrol video agar pengunjung dapat menjeda animasi -->
+  <button
+    class="cinematic-video-toggle"
+    type="button"
+    data-video-toggle
+    aria-label="Jeda background video"
+    aria-pressed="true"
+  >
+    <span data-video-toggle-icon aria-hidden="true">II</span>
+    <span data-video-toggle-label>Jeda</span>
+  </button>
+
+    <div class="cinematic-background-overlay"></div>
+    <div class="cinematic-background-vignette"></div>
+    <div class="cinematic-background-glow cinematic-background-glow-one"></div>
+    <div class="cinematic-background-glow cinematic-background-glow-two"></div>
+  </div>
+
+    <section class="section cinematic-section" id="layanan">
+      <div class="container">
+        <div class="section-heading cinematic-panel section-heading-panel" data-reveal>
+          <span class="eyebrow">Pengenalan Jasa</span>
+          <h2>Pilih layanan sesuai kebutuhan Anda</h2>
+          <p>
+            Setiap pengajuan masuk langsung ke sistem frontliner untuk diverifikasi
+            sebelum customer dibuatkan akun tenant.
+          </p>
+        </div>
+
+        <div class="service-grid">
+          {% set services = [
+            ('📦','Penitipan Barang','Penyimpanan barang harian atau bulanan dengan pencatatan aktivitas.'),
+            ('🚗','Penitipan Mobil','Area aman untuk kendaraan pribadi, dinas, mudik, atau perjalanan.'),
+            ('🏍️','Penitipan Motor','Penitipan motor dengan data masuk-keluar yang terdokumentasi.'),
+            ('🏢','Private Warehouse','Ruang gudang khusus untuk perusahaan dan kebutuhan distribusi.'),
+            ('▦','Gudang Open Space','Sewa area sesuai luasan untuk stok, proyek, atau kebutuhan sementara.'),
+            ('🚚','Bongkar Muat','Dukungan loading, unloading, forklift, tenaga, dan armada angkut.'),
+            ('🧰','Packing & Pindahan','Packing ulang, pemindahan, serta antar-jemput barang.'),
+            ('🧾','Administrasi Tenant','Laporan aktivitas, invoice, status pengajuan, dan komunikasi frontliner.')
+          ] %}
+
+          {% for icon, title, description in services %}
+          <article class="service-card cinematic-card" data-reveal>
+            <div class="service-icon">{{ icon }}</div>
+            <h3>{{ title }}</h3>
+            <p>{{ description }}</p>
+            <a href="{{ url_for('public.apply_request', service=title) }}">
+              Ajukan layanan →
+            </a>
+          </article>
+          {% endfor %}
+        </div>
+      </div>
+    </section>
+
+    <section class="section cinematic-section" id="alur">
+      <div class="container">
+        <div class="section-heading cinematic-panel section-heading-panel" data-reveal>
+          <span class="eyebrow">Alur Customer Baru</span>
+          <h2>Dari pengajuan hingga bisa memantau sendiri</h2>
+        </div>
+
+        <div class="flow-grid">
+          {% set steps = [
+            ('01','Lihat layanan','Customer membuka company profile dan memilih layanan.'),
+            ('02','Kirim pengajuan','Isi data barang, estimasi jumlah/luas, dan tanggal rencana masuk.'),
+            ('03','Verifikasi frontliner','Tim menghubungi customer dan mengecek kebutuhan gudang.'),
+            ('04','Persetujuan','Status dapat diproses, disetujui, ditolak, atau perlu revisi.'),
+            ('05','Akun tenant dibuat','Customer menerima username, password awal, dan ID Tenant.'),
+            ('06','Pantau kapan saja','Tenant melihat aktivitas barang, loading, invoice, dan chat.')
+          ] %}
+
+          {% for number, title, description in steps %}
+          <article class="flow-card cinematic-card" data-reveal>
+            <span>{{ number }}</span>
+            <h3>{{ title }}</h3>
+            <p>{{ description }}</p>
+          </article>
+          {% endfor %}
+        </div>
+
+        <div class="security-banner cinematic-panel" data-reveal>
+          <div class="security-icon">🔒</div>
+          <div>
+            <strong>Data tenant terisolasi.</strong>
+            <p>
+              Tenant A hanya dapat melihat data yang terhubung dengan ID Tenant miliknya.
+              Semua query dashboard tenant difilter dari akun yang sedang login.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section cinematic-section">
+      <div class="container split-grid">
+        <div class="video-card cinematic-panel" data-reveal data-parallax="7">
+          <div class="video-placeholder">
+            <span class="play-button">▶</span>
+            <p>Video fasilitas gudang</p>
+          </div>
+          <h3>Fasilitas untuk barang dan kendaraan</h3>
+          <p>
+            Area loading, CCTV, satpam, pencatatan komputerisasi,
+            serta dukungan forklift dan armada.
+          </p>
+        </div>
+
+        <div class="testimonial-panel cinematic-panel" data-reveal>
+          <span class="eyebrow">Apa Kata Customer</span>
+          <h2>Kepercayaan dibangun dari pencatatan yang jelas</h2>
+
+          <div class="testimonial-list">
+            <blockquote>
+              “Barang lebih mudah dipantau karena setiap aktivitas masuk dan keluar tercatat.”
+              <cite>— Tenant Distribusi</cite>
+            </blockquote>
+            <blockquote>
+              “Pengajuan loading bisa disampaikan dari dashboard dan statusnya dapat dilihat langsung.”
+              <cite>— Tenant Proyek</cite>
+            </blockquote>
+            <blockquote>
+              “Komunikasi dengan frontliner lebih rapi karena riwayat pesan tersimpan di sistem.”
+              <cite>— Tenant UMKM</cite>
+            </blockquote>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section cinematic-section" id="lokasi">
+      <div class="container location-grid">
+        <a
+          class="map-card cinematic-panel"
+          href="https://maps.app.goo.gl/nYfBqrW1zaHCWABr7"
+          target="_blank"
+          rel="noopener noreferrer"
+          data-reveal
+          data-parallax="8"
+          aria-label="Buka lokasi Gudang Bersama KM 11 di Google Maps"
+        >
+
+          <div class="map-faux">
+            <iframe
+              class="map-embed"
+              src="https://www.google.com/maps?q=Gudang%20Bersama%20KM%2011%20Purwomartani%20Kalasan%20Sleman&output=embed"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              tabindex="-1"
+              aria-hidden="true"
+            ></iframe>
+            <div class="map-content">
+              <span class="map-pin"></span>
+              <strong>Gudang Bersama KM 11</strong>
+              <small>Purwomartani, Kalasan, Sleman</small>
+              <span class="map-link-text">Buka di Google Maps</span>
+            </div>
+          </div>
+        </a>
+
+        <div class="quick-form-card cinematic-panel" data-reveal>
+          <span class="eyebrow">Siap menitipkan barang?</span>
+          <h2>Kirim pengajuan sekarang</h2>
+          <p>
+            Isi formulir lengkap agar frontliner dapat mengecek kebutuhan
+            dan kapasitas gudang.
+          </p>
+          <a class="button button-primary button-block" href="{{ url_for('public.apply_request') }}">
+            Buka Form Pengajuan
+          </a>
+          <a class="button button-light button-block" href="{{ url_for('public.check_request') }}">
+            Cek Status Pengajuan
+          </a>
+        </div>
+      </div>
+    </section>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/home.js') }}"></script>
+{% endblock %}
+
+

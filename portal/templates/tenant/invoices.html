@@ -1,0 +1,8 @@
+{% extends 'base.html' %}
+{% block title %}Tagihan Tenant{% endblock %}
+{% block content %}
+<section class="page-hero compact"><div class="container"><span class="eyebrow">Keuangan Tenant</span><h1>Tagihan & invoice</h1><p>Lihat nomor invoice, nominal, jatuh tempo, dan status pembayaran.</p></div></section>
+<section class="section"><div class="container"><div class="panel table-wrap"><table><thead><tr><th>No. Invoice</th><th>Keterangan</th><th>Nominal</th><th>Jatuh Tempo</th><th>Status</th></tr></thead><tbody>
+{% for row in rows %}<tr><td><strong>{{ row.invoice_no }}</strong></td><td>{{ row.description }}</td><td>{{ row.amount|rupiah }}</td><td>{{ row.due_date.strftime('%d %b %Y') if row.due_date else '-' }}</td><td><span class="status-badge status-{{ row.status }}">{{ row.status|status_label }}</span></td></tr>{% else %}<tr><td colspan="5" class="empty-cell">Belum ada invoice.</td></tr>{% endfor %}
+</tbody></table></div></div></section>
+{% endblock %}

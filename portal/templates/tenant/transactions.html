@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+{% block title %}Aktivitas Barang{% endblock %}
+{% block content %}
+<section class="page-hero compact"><div class="container"><span class="eyebrow">Data Tenant {{ current_user.tenant.tenant_code }}</span><h1>Aktivitas barang masuk & keluar</h1><p>Seluruh data otomatis difilter berdasarkan tenant_id akun yang sedang login.</p></div></section>
+<section class="section"><div class="container">
+  <div class="toolbar"><div class="filter-pills"><a class="{{ 'active' if not selected_type }}" href="{{ url_for('tenant.transactions') }}">Semua</a><a class="{{ 'active' if selected_type == 'inbound' }}" href="{{ url_for('tenant.transactions', type='inbound') }}">Barang Masuk</a><a class="{{ 'active' if selected_type == 'outbound' }}" href="{{ url_for('tenant.transactions', type='outbound') }}">Barang Keluar</a></div></div>
+  <div class="panel table-wrap"><table><thead><tr><th>Tanggal</th><th>Jenis</th><th>Nama Barang</th><th>Jumlah</th><th>No. Referensi</th><th>Catatan</th></tr></thead><tbody>
+    {% for row in rows %}<tr><td>{{ row.occurred_at|local_dt }}</td><td><span class="type-badge type-{{ row.transaction_type }}">{{ 'Masuk' if row.transaction_type == 'inbound' else 'Keluar' }}</span></td><td>{{ row.item_name }}</td><td>{{ row.quantity }} {{ row.unit }}</td><td>{{ row.reference_no or '-' }}</td><td>{{ row.notes or '-' }}</td></tr>{% else %}<tr><td colspan="6" class="empty-cell">Belum ada data aktivitas.</td></tr>{% endfor %}
+  </tbody></table></div>
+</div></section>
+{% endblock %}
